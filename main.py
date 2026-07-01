@@ -5,14 +5,14 @@ screen = pygame.display.set_mode((1280,720))
 clock = pygame.time.Clock()
 running = True
 dt = 0
-texture = pygame.image.load("./imgs/metal.png").convert()
+groundtexture = pygame.image.load("./imgs/metal.png").convert()
 
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
     screen.fill("black")
-    ground = Ground(GroundX=1280//2,GroundY=650,GroundHeight=50,GroundWidth=900).draw(screen,texture)
+    ground = Ground(GroundX=1280//2,GroundY=650,GroundHeight=50,GroundWidth=900).draw(screen,groundtexture)
 
     pygame.display.flip()
 
