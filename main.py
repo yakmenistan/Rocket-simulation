@@ -12,18 +12,17 @@ rocketY = 100
 velocity = 0
 gravity = 0
 while running:
+    dt = clock.tick(60)/1000
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
     screen.fill("#87CEEB")
     ground = Ground(GroundX=1280//2,GroundY=Groundy,GroundHeight=50,GroundWidth=900).draw(screen,groundtexture)
-    rocket = Rocket(rocketY,groundY=650,velocity=velocity,gravity=gravity)
-    rocket.drawrocket(screen)
+    rocket = Rocket(rocketY,velocity=velocity)
+    rocket.updatepos(dt,screen,Groundy)
     rocketY = rocket.rocketY
     velocity = rocket.velocity
-    gravity = rocket.gravity
     pygame.display.flip()
 
-    dt = clock.tick(60)/1000
 
 pygame.quit()
